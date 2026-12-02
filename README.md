@@ -1,42 +1,43 @@
-# LLAMA-AI-Agent
-An offline chatbot built in Python using `llama-cpp-python` and a LLaMA `.gguf` model, running directly in a Jupyter Notebook. It lets you interact with a local large language model in a simple Q&amp;A format.
-# 🦙 LLAMA AI Agent – Local Chatbot in Jupyter Notebook
+# LLAMA AI Agent
 
-This project is a simple offline chatbot built with Python using the `llama-cpp-python` library. It loads a local LLaMA `.gguf` model and runs fully within a Jupyter Notebook interface.
+An offline chatbot built in Python with `llama-cpp-python` and a local LLaMA `.gguf` model, running entirely inside a Jupyter Notebook. No internet connection and no API key once the model is downloaded.
 
-## ✅ Features
+## Why local
 
-- Interact with a powerful language model completely offline
-- Simple Q&A prompt format
-- Easy to modify and experiment within Jupyter
-- Requires no internet once the model is downloaded
+Everything runs on the machine. Nothing is sent to an external service, there is no per-token cost, and the model keeps working offline. That makes it usable for private documents and for environments where calling a hosted API is not an option.
 
-## 🛠️ Requirements
+## Requirements
 
-- Python 3.8+
-- Jupyter Notebook
-- `llama-cpp-python` library
-- A `.gguf` format LLaMA model file (e.g., `llama-2-7b.Q2_K.gguf`)
+| Requirement | Notes |
+| --- | --- |
+| Python 3.8+ | |
+| Jupyter Notebook | |
+| `llama-cpp-python` | Inference library |
+| A `.gguf` model file | For example `llama-2-7b.Q2_K.gguf` |
 
-## 📦 Installation
-
-1. Install the required Python package:
+## Installation
 
 ```bash
 pip install llama-cpp-python
-On macOS, if you face any issues, you may also need:
-brew install cmake libomp
-Download a .gguf model from TheBloke's Hugging Face page or similar sources. Example:
-llama-2-7b.Q2_K.gguf
-🚀 How to Use
+```
 
-Open the LLAMA AI Agent.ipynb notebook in Jupyter.
-Make sure the model_path is set correctly to point to your .gguf model.
-Run the notebook cells to launch the chatbot interface.
-Example Code Snippet
+On macOS you may also need:
+
+```bash
+brew install cmake libomp
+```
+
+Then download a `.gguf` model, for example `llama-2-7b.Q2_K.gguf`, from a Hugging Face model repository.
+
+## Usage
+
+1. Open `LLAMA AI Agent.ipynb` in Jupyter.
+2. Set `model_path` to point at your `.gguf` file.
+3. Run the cells to start the chat loop.
+
+```python
 from llama_cpp import Llama
 
-# Load the model
 llm = Llama(model_path="/path/to/your/llama-2-7b.Q2_K.gguf")
 
 while True:
@@ -47,7 +48,11 @@ while True:
     formatted_prompt = f"Q: {prompt}\nA:"
     response = llm(formatted_prompt, max_tokens=100, stop=["Q:", "\n"], echo=False)
     print("LLaMA:", response["choices"][0]["text"].strip())
-Sample Output
+```
+
+## Sample session
+
+```text
 You: What is the capital of France?
 LLaMA: Paris.
 
@@ -55,12 +60,15 @@ You: Who wrote Harry Potter?
 LLaMA: J.K. Rowling.
 
 You: exit
-📁 Files
+```
 
-LLAMA AI Agent.ipynb – Main Jupyter notebook for running the chatbot
-.gguf model file – (You must download this separately)
-🧠 Credits
+## Files
 
-llama-cpp-python by @abetlen
-Meta AI – LLaMA model creators
-Quantized models by TheBloke
+| File | Contents |
+| --- | --- |
+| `LLAMA AI Agent.ipynb` | Chatbot notebook |
+| `Code Snippet.png` | Screenshot of the running chat loop |
+
+## Tech
+
+Python, llama-cpp-python, LLaMA, Jupyter.
